@@ -178,7 +178,7 @@ h2.sec a,h2.sec button{font-size:13px;font-weight:700;color:var(--tanx)}
   function edate(iso, k) { var p = iso.split("-"), y = +p[0], m = +p[1] - 1 + k, d = +p[2];
     y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(Math.min(d, dim(y, m))).padStart(2, "0"); }
   function num(x) { return typeof x === "number" && isFinite(x) ? x : 0; }
-  function yearStart(S, T) { return S.settings.start || (+T.slice(0, 4) - 1) + "-01-01"; }
+  function yearStart(S, T) { return S.settings.start || (+T.slice(0, 4) - (+T.slice(5, 7) <= 6 ? 1 : 0)) + "-01-01"; }
   function yearEnd(st) { return n2d(d2n(edate(st, 12)) - 1); }
   function ded(e) { return typeof e.amount === "number" ? e.amount * (typeof e.share === "number" ? e.share : 1) : 0; }
   function docFlag(r, T) {
@@ -338,7 +338,7 @@ h2.sec a,h2.sec button{font-size:13px;font-weight:700;color:var(--tanx)}
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
 
   function fresh() {
-    var y = +realToday().slice(0, 4);
+    var rt = realToday(), y = +rt.slice(0, 4) + (+rt.slice(5, 7) <= 6 ? 0 : 1);
     return { v: 1, sample: false, asOf: null, settings: { name: "", cur: "$", dates: "us", look: "light", year: String(y - 1), start: (y - 1) + "-01-01", deadline: null, rate: 0.25,
       types: SAMPLE.settings.types.slice(), cats: SAMPLE.settings.cats.slice() }, income: [], expenses: [], docs: clone(DEF.docs).map(function (d) { d.id = uid(); return d; }),
       dates: [], steps: clone(DEF.steps).map(function (s) { s.id = uid(); return s; }) };
